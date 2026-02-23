@@ -24,16 +24,18 @@
 
 .sid-title {
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text-primary);
+    letter-spacing: -0.02em;
 }
 
 .sid-subtitle {
     font-size: 0.75rem;
-    color: var(--accent-primary);
-    font-weight: 600;
+    color: #ffffff;
+    opacity: 0.6;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
 }
 
 /* Loading state */
@@ -47,47 +49,48 @@
 .sid-card {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
-    border-radius: 20px;
+    border-radius: 24px;
     overflow: hidden;
-    margin-bottom: 1.5rem;
-    backdrop-filter: blur(10px);
+    margin-bottom: 2rem;
+    backdrop-filter: blur(15px);
 }
 
 .sid-card-header {
-    padding: 1rem 1.25rem;
-    background: color-mix(in srgb, var(--cat-color) 15%, transparent);
+    padding: 1.25rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
     border-bottom: 1px solid var(--glass-border);
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 .sid-card-icon {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
 }
 
 .sid-card-name {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-primary);
     flex: 1;
+    font-size: 1.1rem;
 }
 
 .sid-encrypted-badge {
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--accent-primary);
-    background: rgba(99, 102, 241, 0.1);
-    padding: 4px 8px;
-    border-radius: 6px;
-    border: 1px solid rgba(99, 102, 241, 0.2);
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .sid-fields {
-    padding: 1rem 1.25rem;
+    padding: 1.5rem;
 }
 
 .sid-field-row {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
 }
 
 .sid-field-row:last-child {
@@ -97,10 +100,11 @@
 .sid-field-label {
     display: block;
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-muted);
     text-transform: uppercase;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
 }
 
 .sid-field-value-wrap {
@@ -108,21 +112,23 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: rgba(0, 0, 0, 0.2);
-    padding: 10px 14px;
-    border-radius: 10px;
+    background: #000000;
+    padding: 12px 16px;
+    border-radius: 12px;
     border: 1px solid var(--glass-border);
 }
 
 .sid-field-value {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1rem;
+    font-family: 'JetBrains Mono', 'Roboto Mono', monospace;
+    font-size: 1.05rem;
     color: var(--text-primary);
     letter-spacing: 0.05em;
+    font-weight: 500;
 }
 
 .sid-field-value.masked {
     color: var(--text-muted);
+    letter-spacing: 0.2em;
 }
 
 .sid-toggle-btn {
@@ -130,59 +136,66 @@
     border: none;
     color: var(--text-muted);
     cursor: pointer;
-    padding: 4px;
+    padding: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: color 0.2s;
+    transition: all 0.2s;
+    border-radius: 8px;
 }
 
 .sid-toggle-btn:hover {
-    color: var(--accent-primary);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
 }
 
 .sid-toggle-btn svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
 }
 
 .sid-edit-btn {
     width: 100%;
-    padding: 14px;
-    background: var(--glass-bg);
+    padding: 16px;
+    background: transparent;
     border: 1px solid var(--glass-border);
-    color: var(--text-primary);
-    border-radius: 14px;
-    font-weight: 500;
+    color: #ffffff;
+    border-radius: 16px;
+    font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    transition: all 0.2s;
+    gap: 10px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .sid-edit-btn:hover {
-    background: var(--glass-bg-hover);
-    border-color: var(--accent-primary);
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
 }
 
 .sid-edit-btn svg {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
 }
 
 /* Form Mode */
 .sid-form-card {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
-    border-radius: 20px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
+    border-radius: 24px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(15px);
 }
 
 .sid-form-field {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    position: relative;
 }
 
 .sid-form-field:last-child {
@@ -192,72 +205,109 @@
 .sid-form-label {
     display: block;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-secondary);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .sid-form-input {
     width: 100%;
-    padding: 12px 14px;
-    background: var(--bg-primary);
+    padding: 14px 18px;
+    background: #000000;
     border: 1px solid var(--glass-border);
-    border-radius: 12px;
+    border-radius: 14px;
     color: var(--text-primary);
-    font-size: 0.95rem;
+    font-size: 1rem;
     outline: none;
-    transition: border-color 0.2s;
+    transition: all 0.2s;
 }
 
 .sid-form-input:focus {
-    border-color: var(--accent-primary);
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
 }
 
-.sid-form-textarea {
-    min-height: 80px;
-    resize: vertical;
+.sid-form-input.error {
+    border-color: #ff4444;
+}
+
+.sid-field-error {
+    display: block;
+    color: #ff4444;
+    font-size: 0.75rem;
+    margin-top: 6px;
+    font-weight: 600;
+    animation: errorIn 0.3s ease-out;
+}
+
+@keyframes errorIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .sid-form-actions {
     display: flex;
-    gap: 12px;
+    gap: 16px;
 }
 
 .sid-cancel-btn {
     flex: 1;
-    padding: 14px;
+    padding: 16px;
     background: transparent;
     border: 1px solid var(--glass-border);
     color: var(--text-muted);
-    border-radius: 14px;
-    font-weight: 600;
+    border-radius: 16px;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
 }
 
 .sid-cancel-btn:hover {
-    border-color: var(--text-muted);
-    color: var(--text-primary);
+    border-color: #ffffff;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.03);
 }
 
 .sid-save-btn {
     flex: 2;
-    padding: 14px;
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    padding: 16px;
+    background: #ffffff;
     border: none;
-    color: white;
-    border-radius: 14px;
-    font-weight: 600;
+    color: #000000;
+    border-radius: 16px;
+    font-weight: 800;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 }
 
 .sid-save-btn:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px var(--accent-primary-glow);
+    transform: translateY(-4px);
+    background: #f0f0f0;
+    box-shadow: 0 10px 40px rgba(255, 255, 255, 0.2);
 }
 
 .sid-save-btn:disabled {
-    opacity: 0.5;
+    opacity: 0.3;
     cursor: not-allowed;
+    background: #1a1a1a;
+    color: #666666;
+    border: 1px solid var(--glass-border);
+}
+
+.sid-save-btn.sid-save-btn-active {
+    background: #ffffff;
+    color: #000000;
 }
