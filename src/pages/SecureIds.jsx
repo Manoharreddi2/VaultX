@@ -200,23 +200,30 @@ export default function SecureIds() {
                 /* Edit / Create Mode */
                 <div className="sid-form">
                     <div className="sid-form-card">
-                        {fields.map(field => (
+                        {fields.length > 0 ? fields.map((field, index) => (
                             <div key={field.key} className="sid-form-field">
-                                <label className="sid-form-label">{field.label}</label>
+                                <label htmlFor={field.key} className="sid-form-label">{field.label}</label>
                                 <input
+                                    id={field.key}
+                                    name={field.key}
                                     type={field.type === 'number' ? 'text' : field.type}
                                     inputMode={field.type === 'number' ? 'numeric' : 'text'}
+                                    pattern={field.type === 'number' ? '\\d*' : undefined}
                                     className={`sid-form-input ${errors[field.key] ? 'error' : ''}`}
                                     placeholder={field.placeholder}
                                     maxLength={field.maxLength}
                                     value={formData[field.key] || ''}
                                     onChange={e => handleChange(field, e.target.value)}
+                                    autoComplete="off"
+                                    autoFocus={index === 0}
                                 />
                                 {errors[field.key] && (
                                     <span className="sid-field-error">{errors[field.key]}</span>
                                 )}
                             </div>
-                        ))}
+                        )) : (
+                            <p className="sid-no-fields">No fields defined for this category.</p>
+                        )}
                     </div>
 
                     <div className="sid-form-actions">

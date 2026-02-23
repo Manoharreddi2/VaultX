@@ -1,6 +1,6 @@
 /* ============================================================
    SECURE DIGITAL VAULT — Design System
-   Dark theme with glassmorphism, vibrant purple accents
+   Pure Black Monochrome Edition
    ============================================================ */
 
 :root {
@@ -206,4 +206,32 @@ button {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ============================================================
+   MOBILE RESPONSIVENESS
+   ============================================================ */
+@media (max-width: 480px) {
+  :root {
+    font-size: 14px;
+  }
+
+  .toast {
+    width: 90%;
+    top: auto;
+    bottom: 2rem;
+  }
+}
+
+/* Fix for forced white text on buttons in some browsers */
+.sid-save-btn,
+.upload-submit,
+.settings-btn-primary {
+  color: #000000 !important;
+}
+
+.sid-save-btn:disabled,
+.upload-submit:disabled,
+.settings-btn-primary:disabled {
+  color: #666666 !important;
 }
